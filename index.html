@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Video Chat - Fixed</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>WebRTC Video Chat</h1>
+
+    <div id="videos">
+        <div class="video-container">
+            <span class="video-label">You (Local)</span>
+            <video class="video-player" id="user-1" autoplay muted playsinline></video>
+        </div>
+        <div class="video-container">
+            <span class="video-label">Remote Peer</span>
+            <video class="video-player" id="user-2" autoplay playsinline></video>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="instructions">
+            <h4>📋 How to Use:</h4>
+            <ol>
+                <li><strong>Person A (Caller):</strong> Click "Create Offer" → Wait 2 seconds → Click "Copy Offer" → Send to Person B</li>
+                <li><strong>Person B (Receiver):</strong> Paste offer in the box below → Click "Create Answer" → Wait 2 seconds → Click "Copy Answer" → Send to Person A</li>
+                <li><strong>Person A:</strong> Paste answer in the box below → Click "Add Answer"</li>
+                <li><strong>✅ Connected!</strong> You should see each other's video</li>
+            </ol>
+        </div>
+
+        <!-- PERSON A - CREATE OFFER -->
+        <div class="section">
+            <h3>
+                <span class="step-number">1</span>
+                Create Offer
+                <span class="person-badge person-a">PERSON A</span>
+            </h3>
+            <p class="help-text">Person A clicks this button first to start the connection</p>
+            <button id="create-offer">Create Offer</button>
+            <button id="copy-offer" class="copy-btn">Copy Offer</button>
+            <textarea id="offer-sdp" placeholder="Your offer will appear here after clicking 'Create Offer'. Wait 2 seconds for ICE candidates, then copy this." readonly></textarea>
+        </div>
+
+        <!-- PERSON B - PASTE OFFER & CREATE ANSWER -->
+        <div class="section">
+            <h3>
+                <span class="step-number">2</span>
+                Create Answer
+                <span class="person-badge person-b">PERSON B</span>
+            </h3>
+            <p class="help-text">Person B: Paste the offer from Person A in the box below, then click "Create Answer"</p>
+            <textarea id="offer-input" placeholder="PERSON B: Paste the offer from Person A here..."></textarea>
+            <button id="create-answer">Create Answer</button>
+            <button id="copy-answer" class="copy-btn">Copy Answer</button>
+            <textarea id="answer-sdp" placeholder="After clicking 'Create Answer', your answer will appear here. Wait 2 seconds, then copy this." readonly></textarea>
+        </div>
+
+        <!-- PERSON A - PASTE ANSWER -->
+        <div class="section">
+            <h3>
+                <span class="step-number">3</span>
+                Add Answer
+                <span class="person-badge person-a">PERSON A</span>
+            </h3>
+            <p class="help-text">Person A: Paste the answer from Person B in the box below, then click "Add Answer"</p>
+            <textarea id="answer-input" placeholder="PERSON A: Paste the answer from Person B here..."></textarea>
+            <button id="add-answer">Add Answer</button>
+        </div>
+    </div>
+
+    <script src="main.js">
+       
+    </script>
+</body>
+</html>
